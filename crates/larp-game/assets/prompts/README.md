@@ -2,9 +2,10 @@
 
 Each folder here is one icon set for the keyboard and mouse button prompts
 (`LARP_PROMPTS=keys`). Every set is built into `larp.exe`; the player picks
-one with `LARP_PROMPT_ICONS=<set>` or F10 → Controls → Key prompt icons, and
-`classic` (or a key with no file) draws the white key cap lettered in the
-system font. The default is `classic`. The choice is read at the start:
+one with `LARP_PROMPT_ICONS=<set>` or F10 → Controls → Key prompt icons.
+`classic`, and any prompt a set has no file for, is drawn as without a set:
+a white key cap lettered in the system font, or the mouse for a mouse
+button. The default is `classic`. The choice is read at the start:
 changing it needs a restart.
 
 The build reads every file and fails with the file's name and the reason
@@ -56,7 +57,7 @@ when one breaks the rules below.
 | `combo_wasd`, `combo_arrows` | four directions on W, A, S and D or on the arrows |
 | `combo_ad`, `combo_ws`, `combo_qe` | a pair of directions on those two letters (first: up or left) |
 | `combo_updown`, `combo_leftright` | a pair of directions on two arrows |
-| `mouse_move`, `mouse_move_h`, `mouse_move_v` | the right stick's directions when no key is bound to them (the mouse turns the camera): all four, left and right, up and down |
+| `mouse_move`, `mouse_move_h`, `mouse_move_v` | the right stick's directions when the bindings leave them empty (the mouse turns the camera): all four, left and right (or one of them), up and down (or one of them) |
 
 An icon that pictures several controls without a combination file, and a
-key without a file, fall back to the classic cap with the keys' letters.
+key without a file, are drawn as classic.
