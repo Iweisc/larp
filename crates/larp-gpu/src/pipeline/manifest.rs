@@ -49,9 +49,9 @@ const RECORD: usize = 32;
 const STALE: &str = "another build's, replaced at the next save";
 
 /// Variables of these names change nothing a blob's name follows from:
-/// runtime knobs, logging, stall and crash diagnostics, and this switch
-/// itself.
-const RUNTIME_ONLY: [&str; 19] = [
+/// runtime knobs, logging, stall and crash diagnostics, the prompt icons
+/// drawn in the title's UI, and this switch itself.
+const RUNTIME_ONLY: [&str; 20] = [
     "LARP_PRELOAD",
     "LARP_KEEP_GRAPHICS_PIPELINES",
     "LARP_KEEP_DRAWN_PIPELINES",
@@ -71,6 +71,7 @@ const RUNTIME_ONLY: [&str; 19] = [
     "LARP_STACKS",
     "LARP_STACKS_AT_KILL",
     "LARP_TITLE_WATCHDOG",
+    "LARP_PROMPT_ICONS",
 ];
 /// Nor do those with these prefixes.
 const RUNTIME_ONLY_PREFIXES: [&str; 2] = ["LARP_PRELOAD_", "LARP_LOG_"];
@@ -744,6 +745,20 @@ mod tests {
             assert_eq!(with(Some((key, value))), base, "{key}={value} changed the identity");
         }
         assert_ne!(with(Some(("LARP_RESOLUTION", "3840x2160"))), base);
+    }
+
+    /// The key prompt icons only redraw a UI movie, so switching them in F10
+    /// keeps the warm manifest.
+    #[test]
+    fn the_prompt_icon_set_keeps_the_warm_manifest() {
+        let with = |value: Option<&str>| {
+            let mut p = parts();
+            let vars = value.map(|v| (OsString::from("LARP_PROMPT_ICONS"), OsString::from(v)));
+            p.env = blob_env(vars.into_iter());
+            p.identity()
+        };
+        assert_eq!(with(Some("hud")), with(None));
+        assert_eq!(with(Some("classic")), with(None));
     }
 
     /// No runtime knob, by name or prefix, leaves out of the identity a
