@@ -3,6 +3,7 @@
 //! button or combination, read into twips once a set is chosen.
 
 use std::collections::HashMap;
+use std::ffi::OsStr;
 
 use larp_formats::gfx::{Contour, Point};
 
@@ -69,25 +70,21 @@ fn twips(fill: &Fill) -> Layer {
 }
 
 /// The set [`chosen`] picks from the build's sets, read.
-pub(crate) fn read_chosen(asked: Option<&str>) -> Option<IconSet> {
+pub(crate) fn read_chosen(asked: Option<&OsStr>) -> Option<IconSet> {
     let name = chosen(asked, SETS)?;
     let &(_, files) = SETS.iter().find(|&&(set, _)| set == name)?;
     Some(IconSet::read(name, files))
 }
 
-/// The set `asked` names (`LARP_PROMPT_ICONS`), `None` for classic. Unset or
-/// empty is classic; an unknown name is warned of and read as unset.
-pub(crate) fn chosen(asked: Option<&str>, sets: &[(&'static str, &[(&'static str, &str)])]) -> Option<&'static str> {
-    let name = asked.map(str::trim).filter(|name| !name.is_empty())?;
-    if name.eq_ignore_ascii_case(CLASSIC) {
-        return None;
-    }
-    let known = sets.iter().map(|&(set, _)| set).find(|set| set.eq_ignore_ascii_case(name));
-    if known.is_none() {
-        let names: Vec<&str> = sets.iter().map(|&(set, _)| set).chain([CLASSIC]).collect();
-        tracing::warn!("LARP_PROMPT_ICONS: {name:?} is none of {}; {CLASSIC} is used", names.join(", "));
-    }
-    known
+/// The set `asked` names (`LARP_PROMPT_ICONS`), `None` for classic. Unset,
+/// empty or `classic` is classic; an unknown name is warned of and read as
+/// unset.
+pub(crate) fn chosen(
+    asked: Option<&OsStr>,
+    sets: &[(&'static str, &[(&'static str, &str)])],
+) -> Option<&'static str> {
+    let names: Vec<&'static str> = sets.iter().map(|&(set, _)| set).chain([CLASSIC]).collect();
+    larp_core::switch::word_in("LARP_PROMPT_ICONS", asked, &names).filter(|&name| name != CLASSIC)
 }
 
 #[cfg(test)]
@@ -137,11 +134,12 @@ mod tests {
     #[test]
     fn classic_unless_a_set_of_the_build_is_asked_for() {
         let sets: &[(&str, &[(&str, &str)])] = &[("hud", &[])];
+        let asked = |value: &'static str| Some(std::ffi::OsStr::new(value));
         assert_eq!(chosen(None, sets), None);
-        assert_eq!(chosen(Some(" "), sets), None);
-        assert_eq!(chosen(Some("HUD"), sets), Some("hud"));
-        assert_eq!(chosen(Some(CLASSIC), sets), None);
-        assert_eq!(chosen(Some("neon"), sets), None, "unknown: classic");
-        assert_eq!(chosen(Some("hud"), &[]), None);
+        assert_eq!(chosen(asked(" "), sets), None);
+        assert_eq!(chosen(asked(" HUD "), sets), Some("hud"));
+        assert_eq!(chosen(asked(CLASSIC), sets), None);
+        assert_eq!(chosen(asked("neon"), sets), None, "unknown: classic");
+        assert_eq!(chosen(asked("hud"), &[]), None);
     }
 }

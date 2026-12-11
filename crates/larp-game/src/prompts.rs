@@ -14,6 +14,7 @@
 //! title's animated prompts keep their own pictures.
 
 use std::collections::{HashMap, HashSet};
+use std::ffi::OsStr;
 use std::sync::OnceLock;
 
 use larp_core::pad::{
@@ -381,7 +382,7 @@ static ICON_SET: OnceLock<Option<IconSet>> = OnceLock::new();
 /// unknown name (which is warned of) is classic. Returns the set's name,
 /// `None` for classic. The first call chooses; later ones return that
 /// choice.
-pub fn use_icon_set(asked: Option<&str>) -> Option<&'static str> {
+pub fn use_icon_set(asked: Option<&OsStr>) -> Option<&'static str> {
     ICON_SET
         .get_or_init(|| icons::read_chosen(asked))
         .as_ref()

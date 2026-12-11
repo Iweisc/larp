@@ -187,8 +187,9 @@ pub fn run(
         };
         if let Some((styles, pick, label)) = plan {
             if styles.contains(&Style::KeyCaps) {
-                let asked = std::env::var("LARP_PROMPT_ICONS").ok();
-                let set = larp_game::prompts::use_icon_set(asked.as_deref());
+                let set = larp_game::prompts::use_icon_set(
+                    std::env::var_os("LARP_PROMPT_ICONS").as_deref(),
+                );
                 println!("prompts        icon set: {}", set.unwrap_or("classic"));
                 if larp_hle::modules::gameinput::mouse::mnk_enabled() {
                     larp_game::prompts::use_bound_keys(
