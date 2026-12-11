@@ -1864,6 +1864,9 @@ mod tests {
             let key = format!("look.start.prompt_icons.{part}");
             assert!(larp_core::i18n::lookup(&key).is_some(), "{key}");
         }
+        for (_, name) in row.values {
+            assert!(larp_core::i18n::lookup(name).is_some(), "{name}");
+        }
     }
 
     fn row(label: &str, control: Control) -> Line {

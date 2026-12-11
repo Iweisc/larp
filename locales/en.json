@@ -74,6 +74,8 @@
         "look.preset.performance.no_backup": "There are no saved graphics settings to restore.",
         "look.preset.performance.restore": "Restore previous",
         "look.preset.performance.restored": "Previous graphics settings restored.",
+        "look.prompt_icons.classic": "Classic",
+        "look.prompt_icons.hud": "HUD style",
         "look.prompts.keys": "Keyboard",
         "look.res.needs_upscaler": "Only used with DLSS or FSR on; the render scale sets the size otherwise.",
         "look.res.output": "Output: {0}. Each value shows the render size it gives.",

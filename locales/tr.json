@@ -74,6 +74,8 @@
         "look.preset.performance.no_backup": "Geri yüklenecek kayıtlı grafik ayarı yok.",
         "look.preset.performance.restore": "Öncekileri geri yükle",
         "look.preset.performance.restored": "Önceki grafik ayarları geri yüklendi.",
+        "look.prompt_icons.classic": "Klasik",
+        "look.prompt_icons.hud": "HUD stili",
         "look.prompts.keys": "Klavye",
         "look.res.needs_upscaler": "Yalnızca DLSS veya FSR açıkken kullanılır; aksi halde boyutu işleme ölçeği belirler.",
         "look.res.output": "Çıkış: {0}. Her değer verdiği işleme boyutunu gösterir.",

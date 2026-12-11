@@ -77,6 +77,8 @@
         "look.preset.performance.no_backup": "Aucun réglage graphique enregistré à restaurer.",
         "look.preset.performance.restore": "Restaurer les valeurs précédentes",
         "look.preset.performance.restored": "Les réglages graphiques précédents ont été restaurés.",
+        "look.prompt_icons.classic": "Classique",
+        "look.prompt_icons.hud": "Style HUD",
         "look.prompts.keys": "Clavier",
         "look.res.needs_upscaler": "Utilisé seulement avec DLSS ou FSR actif ; sinon l'échelle de rendu fixe la taille.",
         "look.res.output": "Sortie : {0}. Chaque valeur montre la taille de rendu obtenue.",

@@ -76,6 +76,8 @@
         "look.preset.performance.no_backup": "沒有可還原的已儲存圖形設定。",
         "look.preset.performance.restore": "還原先前設定",
         "look.preset.performance.restored": "已還原先前的圖形設定。",
+        "look.prompt_icons.classic": "經典",
+        "look.prompt_icons.hud": "HUD 風格",
         "look.prompts.keys": "鍵盤",
         "look.res.needs_upscaler": "僅在開啟 DLSS 或 FSR 時使用；否則由渲染比例決定。",
         "look.res.output": "輸出：{0}。每個值顯示對應的渲染解析度。",

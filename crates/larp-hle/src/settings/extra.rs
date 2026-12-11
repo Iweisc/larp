@@ -69,7 +69,7 @@ pub(super) const STARTS: &[Start] = &[
     Start {
         key: "prompt_icons",
         store: Store::Menu,
-        values: &[("classic", "Classic"), ("hud", "HUD style")],
+        values: &[("classic", "look.prompt_icons.classic"), ("hud", "look.prompt_icons.hud")],
         first: Some("LARP_PROMPT_ICONS"),
     },
     Start {
