@@ -157,9 +157,6 @@ pub fn run(
     //   LARP_PROMPTS=keys|keycaps|keyboard|kb: force PC keyboard key-cap prompts
     //   LARP_PROMPTS=nintendo|switch|switch-pro: force Nintendo labels
     //   LARP_PROMPTS=xbox|pad: keep stock Xbox prompts
-    // Key caps, whenever they are shown, are drawn from the icon set
-    // LARP_PROMPT_ICONS names (a set of crates/larp-game/assets/prompts, or
-    // `classic`), chosen once at start.
     {
         use larp_game::prompts::Style;
         let asked = prompts_asked(std::env::var_os("LARP_PROMPTS").as_deref());
@@ -192,6 +189,10 @@ pub fn run(
         };
         if let Some((styles, pick, label)) = plan {
             if styles.contains(&Style::KeyCaps) {
+                // Key caps, whenever they are shown, are drawn from the icon
+                // set LARP_PROMPT_ICONS names (a set of
+                // crates/larp-game/assets/prompts, or `classic`), chosen once
+                // at start.
                 let set = larp_game::prompts::use_icon_set(
                     std::env::var_os("LARP_PROMPT_ICONS").as_deref(),
                 );
